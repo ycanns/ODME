@@ -40,7 +40,6 @@
     thickness: ["선 두께", "Width"],
     linkDetail: ["구간별 교통량", "Link details"],
     segment: ["양방향 구간", "Road segment"],
-    export: ["결과 CSV", "Results CSV"],
     missingNote: ["결측 관측량은 ‘–’ 표시 · 보정 후 값은 추정에 사용한 입력값", "Dash for withheld counts · Adjusted input used in estimation"],
     link: ["링크", "Link"],
     direction: ["방향", "Direction"],
@@ -334,22 +333,6 @@
     }
   }
 
-  function download() {
-    const rows=[["kind","id","from","to","prior","estimated","reference","observed","adjusted","capacity","free_time","prior_case","missing_case","iterations","converged"]];
-    const meta=[parseInt($("prior").value,10),parseInt($("missing").value,10),fit.history.length,Number(fit.converged)];
-    fit.od.forEach((row,i)=>row.forEach((v,j)=>{
-      if(i!==j)rows.push(["OD","",i+1,j+1,prior[i][j],v,dataset.truth[i][j],"","","","",...meta]);
-    }));
-    dataset.links.forEach(([k,u,v,time,cap],i)=>{
-      rows.push(["link",k,u,v,"",fit.flow[i],"",missing.has(k)?"":seen[i],fit.imputed[i],cap,time,...meta]);
-    });
-    const url=URL.createObjectURL(new Blob([rows.map(r=>r.join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));
-    const a=document.createElement("a");
-    a.href=url; a.download="odme-"+(local?"local":"demo")+"-"+meta[0]+"-"+meta[1]+".csv";
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(url),2000);
-  }
-
   function load(data,isLocal) {
     validate(data);
     simulate(data,isLocal,true);
@@ -387,7 +370,6 @@
   };
   $("layer").onchange=drawRoad;
   $("segment").onchange=()=>{road=Number($("segment").value); drawRoad();};
-  $("export").onclick=download;
   let lastWidth;
   new ResizeObserver(([entry])=>{
     const width=entry.contentRect.width;

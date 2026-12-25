@@ -31,7 +31,6 @@
 - Missing percentages — Nominal rates across 64 directed road links, with small deviations due to whole-link counts
 - Research network combinations — 20 standard Cho cases with missing counts and four additional full-observation comparisons
 - Outside the browser’s scope — Combined missing count and measurement error cases #47 and #48, and Turnquist & Gur (TG)
-- CSV export — Current 20 OD pairs and 74 link results, for private use only with research inputs
 - Browser validation — All 20 standard missing-count cases on the research network reproduced archived MATLAB OD matrices and link volumes in Chrome, with maximum absolute differences below `1e-7`
 
 ## Prepare the research network from the original ZIP
