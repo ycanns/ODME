@@ -112,7 +112,14 @@
   function translate() {
     document.documentElement.lang = lang;
     document.title = "ODME · " + t("title");
-    document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
+    document.querySelectorAll("[data-t]").forEach(el => {
+      // A cached page can still contain a control removed from the current UI.
+      if (!strings[el.dataset.t]) {
+        (el.closest("button") || el).remove();
+        return;
+      }
+      el.textContent = t(el.dataset.t);
+    });
     ["en","ko"].forEach(k => $(k).setAttribute("aria-pressed", String(lang===k)));
     for (const [id,key] of [["modes","matrix"],["heat","axes"],["network","map"],["layer","map"],["segment","segment"]])
       $(id).setAttribute("aria-label",t(key));
@@ -184,7 +191,7 @@
       '<path d="'+path+' L103,40 L1,40Z" fill="#ecf2ff"/><path d="'+path+'" fill="none" stroke="#245ee6" stroke-width="1.8"/>';
     $("notes").replaceChildren(...[local?"localNote":"demoNote","method","missingInfo","interpretation","end","line","gap",embedded?"offline":"how"].map(key=>{
       const item=document.createElement("li");
-      item.textContent=t(key)+(key==="gap"?" · "+fmt(fit.history.at(-1)[0],4):"");
+      item.textContent=t(key)+(key==="gap"?" · "+fmt(fit.history[fit.history.length-1][0],4):"");
       return item;
     }));
     drawMatrix();
@@ -370,14 +377,23 @@
   };
   $("layer").onchange=drawRoad;
   $("segment").onchange=()=>{road=Number($("segment").value); drawRoad();};
-  let lastWidth;
-  new ResizeObserver(([entry])=>{
-    const width=entry.contentRect.width;
-    if (dataset && width!==lastWidth) drawRoad();
-    lastWidth=width;
-  }).observe($("network").parentNode);
+  translate();
   if (embedded) {
     try { load(JSON.parse(embedded.textContent),true); }
     catch { load(makeExample(),false); alertInvalid(); }
   } else load(makeExample(),false);
+  $("startup")?.remove();
+
+  const field = $("network").parentNode;
+  let lastWidth = field.clientWidth;
+  function resizeRoad() {
+    const width = field.clientWidth;
+    if (width !== lastWidth) drawRoad();
+    lastWidth = width;
+  }
+  if (typeof ResizeObserver === "function") {
+    new ResizeObserver(resizeRoad).observe(field);
+  } else {
+    window.addEventListener("resize", resizeRoad);
+  }
 })();

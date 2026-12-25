@@ -35,6 +35,7 @@
 - Python 기본 검사 — `python -m unittest -v`
 - GPU 추가 검사 — PowerShell에서 `$env:ODME_GPU="1"` 설정 후 동일 명령 실행
 - 브라우저 계산 검사 — `node test_solver.cjs`, OD와 링크 교통량, 종료 조건 확인
+- 대시보드 JS·CSS 변경 후 — `python tools/version_assets.py`로 HTML의 파일 버전 갱신 후 `python tools/version_assets.py --check` 실행. 새 탭과 기존 탭 새로고침에서 한·영 제목, 지표, OD 표, 도로망 표시 확인
 - 연구 자료 보유 시 — [README](README.md)의 일괄 실행 예시를 새 출력 폴더에 적용
   - 단일 코어·다중 코어·CUDA의 `Ti`와 `fi` 각각 대조, 최대 절대차 기준 `1e-7`
   - 실행 방식 간 일치, 원본 저장값 재현, 종료 기준 충족 여부를 별도 기록

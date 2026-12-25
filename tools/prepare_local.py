@@ -106,6 +106,8 @@ def convert(archive):
 def standalone(content):
     """Offline copy only, leaving the public page and its CSP untouched."""
     html = (DOCS / "index.html").read_text(encoding="utf-8")
+    # Resolve the versioned public URLs to the same local files for inlining.
+    html = re.sub(r'((?:src|href)="[a-z]+\.(?:js|css))\?v=[a-f0-9]{12}"', r'\1"', html)
     require("script-src 'self'" in html, "Expected a local script policy")
     html = html.replace("script-src 'self'", "script-src 'unsafe-inline'", 1)
     css_tag = '<link rel="stylesheet" href="style.css">'

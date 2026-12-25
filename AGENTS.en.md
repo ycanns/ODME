@@ -35,6 +35,7 @@
 - Run `python -m unittest -v`
 - For GPU tests, set `$env:ODME_GPU="1"` in PowerShell and rerun the same command
 - Run `node test_solver.cjs` and check browser OD estimates, link flows and the stopping rule
+- After changing dashboard JS or CSS, run `python tools/version_assets.py` and then `python tools/version_assets.py --check`. Check the title, metrics, OD matrix and network in both languages in a fresh tab and after reloading an existing tab
 - With access to the research inputs, follow the [README](README.en.md) batch examples using fresh output directories
   - Compare `Ti` and `fi` separately across single-core, multicore and CUDA runs with a maximum absolute difference threshold of `1e-7`
   - Record agreement across execution modes, reproduction of archived outputs and stopping status separately

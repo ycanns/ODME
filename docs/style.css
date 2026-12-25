@@ -3,6 +3,9 @@
 body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",Arial,sans-serif;word-break:keep-all;font-variant-numeric:tabular-nums}
 [hidden]{display:none!important}
 .wrap{max-width:1196px;width:92%;margin:auto}
+#startup{margin:30px auto;text-align:center}
+#startup .hint{margin-top:8px}
+#startup~*{visibility:hidden}
 header{background:white;border-bottom:1px solid var(--line)}
 .top,.intro,.sectionHead,.key,footer,.pair{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .top{height:68px}
