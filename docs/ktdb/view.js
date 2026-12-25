@@ -4,6 +4,8 @@
   const $ = id => document.getElementById(id);
   const groups = id => [...$(id).querySelectorAll("button")];
   const mapVersion = new URL($("atlas").src).search;
+  const roadButtons = document.querySelectorAll(".roads-toggle");
+  let roadsOnly = false;
   let lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ko";
   const t = (ko, en) => lang === "en" ? en : ko;
   const fmt = (n, digits=0) => n.toLocaleString("en-US",{minimumFractionDigits:digits,maximumFractionDigits:digits});
@@ -94,10 +96,13 @@
   }
   function showMap() {
     const img=$("atlas"), flat=view==="2d";
-    const target="maps/s"+historyRows[k].image+"-"+view+".webp"+mapVersion;
+    const target="maps/"+(roadsOnly?"roads-":"")+"s"+historyRows[k].image+"-"+view+".webp"+mapVersion;
     loadMap(img,target);
     img.alt=(flat?"2D":"3D")+" · FW "+limit+" · "+roundName(k)+
-      t(" · 도로 구간별 양방향 배정 인통행과 구역별 평균"," · Two-way person trips by road segment and mean per site by area");
+      t(" · 도로 구간별 양방향 배정 인통행"," · Two-way person trips by road segment")+
+      (roadsOnly?t(" · 도로만 보기"," · Roads only"):t("과 구역별 평균"," and mean per site by area"));
+    for (const button of roadButtons)button.setAttribute("aria-pressed",String(roadsOnly));
+    $("area-key").hidden=$("area-caption").hidden=roadsOnly;
     if($("zoom").open)syncZoom();
     $("angles").hidden=flat;
     pressed("dimension",flat?"2d":"3d");
@@ -147,6 +152,7 @@
     if(location.protocol.startsWith("http")) window.history.replaceState(null,"","?lang="+lang);
   });
   for(const b of groups("limits"))b.onclick=()=>setLimit(b.value);
+  for(const b of roadButtons)b.onclick=()=>{roadsOnly=!roadsOnly;showMap();};
   for(const b of groups("dimension"))b.onclick=()=>{view=b.value;showMap();};
   for(const b of groups("angles"))b.onclick=()=>{view=b.id==="center"?"3d":b.id;showMap();};
   for(const b of groups("modes-national"))b.onclick=()=>{measure=b.value;pressed("modes-national",measure);chart();};

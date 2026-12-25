@@ -26,9 +26,10 @@ def version_maps(html, folder):
     digest = hashlib.sha256()
     for state in range(6):
         for view in ("2d", "3d", "left", "right"):
-            name = f"s{state}-{view}.webp"
-            digest.update(name.encode("ascii"))
-            digest.update((folder / "maps" / name).read_bytes())
+            for prefix in ("", "roads-"):
+                name = f"{prefix}s{state}-{view}.webp"
+                digest.update(name.encode("ascii"))
+                digest.update((folder / "maps" / name).read_bytes())
     version = digest.hexdigest()[:12]
     pattern = r'"maps/s5-3d\.webp(?:\?v=[a-f0-9]{12})?"'
     html, count = re.subn(pattern, f'"maps/s5-3d.webp?v={version}"', html)

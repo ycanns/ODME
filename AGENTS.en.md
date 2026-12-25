@@ -53,3 +53,11 @@
 - Check the remote commit, deployed revision and live page and solver code
 - Check for uploads and persistent storage, then verify that refresh restores the virtual network on the public page and reloads the research network in the private offline file
 - On mobile and desktop, open `?lang=ko` and `?lang=en` directly and check language switching, input changes, recalculation, OD direction, link results, clipping and horizontal overflow
+
+## KTDB 247-zone road display
+
+- Default view — Emphasized roads with area means as 2D hexagons or 3D columns. Heights rounded to the nearest 500 person trips per day
+- Road strokes — Two-way assigned person trips per day for the selected round. Five fixed width and brightness bands with inclusive lower bounds at 2,000, 10,000, 30,000 and 60,000. Narrower strokes in dense areas
+- **Roads only / 도로만 보기** — Off by default. Hide area symbols and their legend. Keep road flows, round, angle and metrics unchanged. Synchronize the main and enlarged views
+- Map files — Six states (FW 20 and 100 final, FW 1000 prior and updates 1–3) × four views (2D, default 3D, left and right) × two modes. Use `s{index}-{view}.webp` for the default and `roads-s{index}-{view}.webp` for roads only
+- Before publication — Check 48 generalized 1,200×1,020 WebP maps. Exclude metadata and source data. Include both modes in cache versioning. Verify round, angle, enlarged view and layer restoration in both languages on mobile and desktop

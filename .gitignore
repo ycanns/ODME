@@ -34,3 +34,7 @@ docs/ktdb/maps/*
 !docs/ktdb/maps/s[0-5]-3d.webp
 !docs/ktdb/maps/s[0-5]-left.webp
 !docs/ktdb/maps/s[0-5]-right.webp
+!docs/ktdb/maps/roads-s[0-5]-2d.webp
+!docs/ktdb/maps/roads-s[0-5]-3d.webp
+!docs/ktdb/maps/roads-s[0-5]-left.webp
+!docs/ktdb/maps/roads-s[0-5]-right.webp
