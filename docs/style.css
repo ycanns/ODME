@@ -34,6 +34,12 @@ select:hover,.outline:hover{border-color:#7296ec}
 .tabs button:hover{color:var(--blue)}
 .top .tabs button{padding:5px 12px;font-size:13px}
 .intro{margin:30px 0 24px}
+.networks{display:flex;gap:26px;border-bottom:1px solid var(--line)}
+.networks a{padding:16px 0 12px;line-height:1.4;border-bottom:3px solid transparent;color:var(--quiet)}
+.networks a:hover,.networks a[aria-current=page]{color:var(--blue);text-decoration:none}
+.networks a[aria-current=page]{border-bottom-color:currentColor}
+html[lang=ko] .networks [lang=en],html[lang=en] .networks [lang=ko]{display:none}
+@media(max-width:460px){.networks{gap:15px}.networks a{font-size:13px;padding:14px 0 10px}}
 .files{text-align:right}
 .files .actions{justify-content:flex-end}
 .files .hint{margin-top:5px}

@@ -23,3 +23,14 @@ docs/*
 !docs/solver.js
 !docs/app.js
 !docs/.nojekyll
+!docs/ktdb/
+docs/ktdb/*
+!docs/ktdb/index.html
+!docs/ktdb/view.css
+!docs/ktdb/view.js
+!docs/ktdb/maps/
+docs/ktdb/maps/*
+!docs/ktdb/maps/s[0-5]-2d.webp
+!docs/ktdb/maps/s[0-5]-3d.webp
+!docs/ktdb/maps/s[0-5]-left.webp
+!docs/ktdb/maps/s[0-5]-right.webp

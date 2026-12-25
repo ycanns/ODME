@@ -4,6 +4,12 @@
 
 **[한국어 시뮬레이터 열기](https://ycanns.github.io/ODME/?lang=ko)** · [Open English simulator](https://ycanns.github.io/ODME/?lang=en)
 
+**[KTDB 247존 전국망 대시보드](https://ycanns.github.io/ODME/ktdb/?lang=ko)** · [National dashboard in English](https://ycanns.github.io/ODME/ktdb/?lang=en)
+
+- **전국망** — KTDB 247존의 OD 갱신별 검증 RMSE와 통행배정 수렴도 비교
+- **지도** — 인접 검지기 5곳 이상을 묶은 구역별 양방향 배정 인통행량 평균. 2D 및 3D 보기 지원
+- **해석** — 인통행과 관측 차량 수를 환산 없이 비교한 실험 지표. 검증 지점을 회차 선택에 사용
+
 - **목표** — 도로별 관측 교통량과 초기 기종점(OD) 행렬을 이용한 출발지·도착지별 통행량 추정
 - **공개 화면** — 브라우저에서 가상망과 입력값을 즉시 생성해 Cho 모형 실행
 - **원래 연구망** — 원본 ZIP 보유자의 로컬 실행 전용, 아래 절차로 준비

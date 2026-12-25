@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>KTDB 247존 전국망 · ODME</title>
+<meta name="description" content="KTDB 247존 전국망 통행배정 및 OD 추정 결과 · Korea’s 247-zone OD estimation and traffic assignment dashboard">
+<link rel="stylesheet" href="../style.css?v=786f0263e741">
+<link rel="stylesheet" href="view.css?v=c0e2a5c7650b">
+<script src="view.js?v=9ae3bab6453f" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#2359ea"/><path d="M8 24V11l17 12V10M8 24l17-14" fill="none" stroke="white" stroke-width="1.8"/><g fill="white"><circle cx="8" cy="24" r="3"/><circle cx="8" cy="11" r="3"/><circle cx="25" cy="23" r="3"/><circle cx="25" cy="10" r="3"/></g></svg> ODME</div>
+    <div class="actions">
+      <nav class="tabs" aria-label="Language"><button id="ko" lang="ko">한국어</button><button id="en" lang="en">EN</button></nav>
+      <a href="https://github.com/ycanns/ODME" target="_blank" rel="noopener noreferrer" id="repo">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <nav class="networks" aria-label="ODME">
+    <a href="../?lang=ko" lang="ko">5존 시뮬레이터</a>
+    <a href="../?lang=en" lang="en">5-zone simulator</a>
+    <a aria-current="page" href="?lang=ko" lang="ko">KTDB 247존 전국망</a>
+    <a aria-current="page" href="?lang=en" lang="en">KTDB 247 zones</a>
+  </nav>
+
+  <div class="intro">
+    <div>
+      <h1><span lang="ko">전국망 기종점 통행량 추정</span><span lang="en">National origin–destination estimates</span></h1>
+      <div class="sub"><span lang="ko">KTDB 2020년 평일 · 247개 존 · 98,849개 방향별 링크 · 검지기 2,198곳</span><span lang="en">KTDB 2020 weekdays · 247 zones · 98,849 directed links · 2,198 detectors</span></div>
+    </div>
+    <small id="runtime">Colab A100 · CPU × 12 · 25 min 37 s</small>
+  </div>
+  <section class="panel config">
+    <div class="controls">
+      <div class="choices">
+        <b><span lang="ko">배정 반복 상한</span><span lang="en">Assignment limit</span></b>
+        <div class="tabs" id="limits">
+          <button value="20" aria-pressed="false">FW 20</button>
+          <button value="100" aria-pressed="false">FW 100</button>
+          <button value="1000" aria-pressed="true">FW 1000</button>
+        </div>
+      </div>
+      <div class="choices">
+        <label for="round"><span lang="ko">OD 갱신</span><span lang="en">OD update</span></label>
+        <select id="round"><option>3차 · 검증 최저</option></select>
+      </div>
+      <div id="convergence"><span lang="ko">4회 모두 목표 충족</span><span lang="en">Target met in all 4 assignments</span></div>
+    </div>
+    <div class="numbers" aria-live="polite">
+      <div><span><span lang="ko">존 간 인통행/일</span><span lang="en">Person trips/day</span></span><strong id="trips">42,759,936</strong><small id="dTrips"></small></div>
+      <div><span><span lang="ko">추정 RMSE</span><span lang="en">Training RMSE</span></span><strong id="train">17,402.02</strong><small><span lang="ko">추정 지점 1,758곳</span><span lang="en">1,758 training sites</span></small></div>
+      <div><span><span lang="ko">검증 RMSE</span><span lang="en">Holdout RMSE</span></span><strong id="held">18,676.25</strong><small id="dHeld"></small></div>
+      <div><span><span lang="ko">배정 상대 격차</span><span lang="en">Assignment gap</span></span><strong id="gap">0.098410%</strong><small id="steps"></small></div>
+    </div>
+  </section>
+  <p class="caution"><span lang="ko">평일 인통행과 관측 차량 수를 환산 없이 비교한 RMSE · 검증 지점 440곳으로 표시 회차 선정</span><span lang="en">RMSE compares unconverted person trips with observed vehicle counts. The 440 holdout sites guide round selection.</span></p>
+  <div class="grid">
+    <section class="panel map-panel">
+      <div class="sectionHead"><h2><span lang="ko">구역별 양방향 배정량</span><span lang="en">Two-way assignments by area</span></h2>
+        <div class="tabs" id="dimension"><button value="2d" aria-pressed="false">2D</button><button value="3d" aria-pressed="true">3D</button></div>
+      </div>
+      <div class="mapframe" id="frame">
+        <img id="atlas" src="maps/s5-3d.webp" alt="전국망 평균 양방향 배정량" width="1200" height="1020" fetchpriority="high">
+        <div id="angles">
+          <button id="left">↶</button><button id="center">◎</button><button id="right">↷</button>
+        </div>
+        <button id="expand"><span lang="ko">확대</span><span lang="en">Enlarge</span> ⤢</button>
+      </div>
+      <div class="colors"><b><span lang="ko">인통행/일</span><span lang="en">Trips/day</span></b><i></i>&lt;2k<i></i>2–5k<i></i>5–10k<i></i>10–20k<i></i>≥20k</div>
+      <div class="hint" id="map-caption"><span lang="ko">201개 구역 · 인접 검지기 5~30곳의 지점당 평균 · 1k = 1,000</span><span lang="en">201 areas · Mean per site across 5–30 nearby detectors · 1k = 1,000</span></div>
+    </section>
+    <section class="panel trend">
+      <div class="sectionHead"><h2><span lang="ko">OD 갱신별 변화</span><span lang="en">Changes by OD update</span></h2><div id="modes-national" class="tabs"><button value="rmse" aria-pressed="true">RMSE</button><button value="gap" aria-pressed="false"><span lang="ko">배정 격차</span><span lang="en">Gap</span></button></div></div>
+      <div id="key" class="linekey"></div>
+      <svg id="graph" role="img" viewBox="0 0 520 220"></svg>
+      <div class="sectionHead"><h3><span lang="ko">회차별 지표</span><span lang="en">Round metrics</span></h3><small class="bestkey"><span lang="ko">검증 RMSE 최저</span><span lang="en">Lowest holdout RMSE</span></small></div>
+      <div class="scroll"><table id="history">
+        <thead><tr><th><span lang="ko">갱신</span><span lang="en">Round</span></th><th><span lang="ko">인통행/일</span><span lang="en">Trips/day</span></th><th><span lang="ko">추정</span><span lang="en">Training</span></th><th><span lang="ko">검증</span><span lang="en">Holdout</span></th><th><span lang="ko">FW 횟수</span><span lang="en">Steps</span></th><th><span lang="ko">상대 격차</span><span lang="en">Gap</span></th></tr></thead>
+        <tbody id="fw20" data-device="L4" data-seconds="51.0" hidden>
+<tr><th scope="row"><span lang="ko">초기</span><span lang="en">Prior</span></th><td>47,538,806</td><td>20,345.03</td><td>20,650.76</td><td>20</td><td>4.533325%</td></tr>
+<tr><th scope="row"><span lang="ko">1차</span><span lang="en">OD 1</span></th><td>43,533,845</td><td>17,518.91</td><td>18,594.75</td><td>20</td><td>4.173284%</td></tr>
+<tr class="best"><th scope="row"><span lang="ko">2차</span><span lang="en">OD 2</span></th><td>43,059,703</td><td>17,376.80</td><td>18,544.80</td><td>20</td><td>4.189769%</td></tr>
+<tr aria-current="true"><th scope="row"><button data-map="0"><span lang="ko">3차</span><span lang="en">OD 3</span></button></th><td>42,746,066</td><td>17,322.19</td><td>18,671.71</td><td>20</td><td>4.216532%</td></tr>
+</tbody>
+<tbody id="fw100" data-device="L4" data-seconds="223.3" hidden>
+<tr><th scope="row"><span lang="ko">초기</span><span lang="en">Prior</span></th><td>47,538,806</td><td>20,552.72</td><td>20,918.40</td><td>100</td><td>0.780969%</td></tr>
+<tr><th scope="row"><span lang="ko">1차</span><span lang="en">OD 1</span></th><td>43,791,566</td><td>17,552.73</td><td>18,947.84</td><td>100</td><td>0.764155%</td></tr>
+<tr class="best"><th scope="row"><span lang="ko">2차</span><span lang="en">OD 2</span></th><td>43,129,181</td><td>17,439.87</td><td>18,631.86</td><td>100</td><td>0.762728%</td></tr>
+<tr aria-current="true"><th scope="row"><button data-map="1"><span lang="ko">3차</span><span lang="en">OD 3</span></button></th><td>42,734,171</td><td>17,401.41</td><td>18,654.62</td><td>100</td><td>0.740777%</td></tr>
+</tbody>
+<tbody id="fw1000" data-device="A100" data-seconds="1537.4">
+<tr><th scope="row"><button data-map="2"><span lang="ko">초기</span><span lang="en">Prior</span></button></th><td>47,538,806</td><td>20,591.06</td><td>20,953.95</td><td>748</td><td>0.099457%</td></tr>
+<tr><th scope="row"><button data-map="3"><span lang="ko">1차</span><span lang="en">OD 1</span></button></th><td>43,886,313</td><td>17,595.29</td><td>19,027.61</td><td>680</td><td>0.099856%</td></tr>
+<tr><th scope="row"><button data-map="4"><span lang="ko">2차</span><span lang="en">OD 2</span></button></th><td>43,166,774</td><td>17,435.34</td><td>18,678.94</td><td>678</td><td>0.099938%</td></tr>
+<tr class="best" aria-current="true"><th scope="row"><button data-map="5"><span lang="ko">3차</span><span lang="en">OD 3</span></button></th><td>42,759,936</td><td>17,402.02</td><td>18,676.25</td><td>675</td><td>0.098410%</td></tr>
+</tbody>
+
+      </table></div>
+      <p id="selection" class="hint"></p>
+    </section>
+  </div>
+  <details class="panel">
+    <summary><span lang="ko">실험 조건과 해석</span><span lang="en">Experiment and interpretation</span></summary>
+    <ul>
+      <li><span lang="ko">KTDB 250존 중 울릉군·제주시·서귀포시 제외 · 존 내부 통행 제외</span><span lang="en">KTDB 250-zone system excluding Ulleung, Jeju City, Seogwipo and intrazonal trips</span></li>
+      <li><span lang="ko">OD 갱신 최대 3회 · 각 배정은 상대 격차 0.1% 이하 또는 Frank–Wolfe(FW) 반복 상한 도달 시 종료</span><span lang="en">Up to three OD updates. Each assignment stops at a relative gap of 0.1% or less, or at its Frank–Wolfe (FW) limit.</span></li>
+      <li><span lang="ko">지점별 관측 합계 한 건과 양방향 배정 인통행의 합계 비교 · 배정 수렴과 검증 오차 감소는 별개 기준</span><span lang="en">One observed count per site compared with the sum of assigned person trips in both directions. The assignment gap and holdout error measure different outcomes.</span></li>
+      <li><span lang="ko">동일 검증 지점으로 회차를 선택하므로 독립적인 차량 통행량 예측 성능 평가에 사용 불가</span><span lang="en">Round selection uses the same holdout sites. These scores cannot independently measure vehicle count prediction accuracy.</span></li>
+      <li><span lang="ko">단순화한 도로망 위에 구역별 평균 배정량 표시 · 3D 기둥 높이는 500인통행/일 단위 반올림 · 개별 검지기 위치와 관측값 미제공</span><span lang="en">Area averages over a generalized road network. Column heights rounded to the nearest 500 person trips per day. Individual detector locations and counts remain private.</span></li>
+    </ul>
+  </details>
+  <footer><span>ODME &nbsp; / &nbsp; KTDB 247</span><a id="guide" href="https://github.com/ycanns/ODME#readme"><span lang="ko">연구 개요</span><span lang="en">Project overview</span> ↗</a></footer>
+</main>
+<dialog id="zoom"><button id="close">×</button><img alt="" id="large"></dialog>
+</body>
+</html>

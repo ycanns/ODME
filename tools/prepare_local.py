@@ -106,6 +106,7 @@ def convert(archive):
 def standalone(content):
     """Offline copy only, leaving the public page and its CSP untouched."""
     html = (DOCS / "index.html").read_text(encoding="utf-8")
+    html = html.replace('href="ktdb/?', 'href="https://ycanns.github.io/ODME/ktdb/?')
     # Resolve the versioned public URLs to the same local files for inlining.
     html = re.sub(r'((?:src|href)="[a-z]+\.(?:js|css))\?v=[a-f0-9]{12}"', r'\1"', html)
     require("script-src 'self'" in html, "Expected a local script policy")

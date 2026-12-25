@@ -4,6 +4,8 @@
 
 ## Publication scope
 
+- National dashboard — Publish only the viewer, rounded summary metrics and generalized map images in `docs/ktdb/`. Use at least five detectors per area. Keep the national model, research HTML, station-level and OD-pair values, inputs and result files private
+
 - Publish only executable code, instructions, validation methods and aggregate results
 - Keep data off GitHub and Pages, including raw, converted and sample files, nodes, links, coordinates, attributes, OD values, counts, estimated outputs and data arrays embedded in code
 - Generate a virtual network and inputs at runtime for the default view and distinguish it from the research network

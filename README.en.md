@@ -4,6 +4,12 @@
 
 **[Open English simulator](https://ycanns.github.io/ODME/?lang=en)** · [한국어 시뮬레이터 열기](https://ycanns.github.io/ODME/?lang=ko)
 
+**[KTDB national dashboard](https://ycanns.github.io/ODME/ktdb/?lang=en)** · [전국망 한국어 대시보드](https://ycanns.github.io/ODME/ktdb/?lang=ko)
+
+- **National network** — Validation RMSE and traffic assignment convergence by OD update for 247 KTDB zones
+- **Map** — Average two-way assigned person trips per site, grouped across at least five nearby detectors per area. 2D and 3D views
+- **Interpretation** — Person trips compared directly with vehicle counts. Holdout sites used for round selection
+
 - **Goal** — Estimate trips between zones from observed link counts and a prior origin–destination (OD) matrix
 - **Public simulator** — Run the Cho model on a virtual network and inputs generated in the browser
 - **Original research network** — Prepare locally from your own copy of the original ZIP
