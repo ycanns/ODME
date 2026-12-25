@@ -162,10 +162,19 @@ def read_case(folder, prior, volume, sub=None):
 
 
 def demo():
-    net = np.array([[1,1,2,2,100], [2,2,3,2,100], [3,1,3,5,120],
-                    [4,2,1,2,100], [5,3,2,2,100], [6,3,1,5,120]])
-    prior = np.array([[0,40,60],[30,0,50],[45,35,0]])
-    return net, prior, [115,125,0,90,95,0], None, None
+    """Procedural three-zone example, independent of the archive."""
+    links, counts = [], []
+    prior = np.zeros((3, 3))
+    for direction in (1, -1):
+        for length in (1, 2):
+            for start in range(3-length):
+                u, v = start, start+length
+                if direction < 0:
+                    u, v = v, u
+                links.append([len(links)+1, u+1, v+1, 3*length-1, 100])
+                prior[u, v] = 20 + (u+1)*5 + (v+1)*10
+                counts.append(0 if length == 2 else 100+10*direction+start*5)
+    return np.array(links), prior, counts, None, None
 
 
 if __name__ == "__main__":

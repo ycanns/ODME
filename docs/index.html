@@ -1,67 +1,91 @@
 <!doctype html>
 <html lang="ko">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ODME · 출발지와 도착지 사이</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#123137;font:16px/1.6 system-ui,sans-serif;word-break:keep-all}
-main{max-width:1080px;margin:auto;padding:0 5% 55px}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
-header{padding:22px 0;border-bottom:1px solid #c8d4d0}a{color:inherit;text-underline-offset:5px}strong{letter-spacing:2px}
-h1{font-size:clamp(30px,4.4vw,52px);letter-spacing:-.055em;line-height:1.2;margin:40px 0 16px}
-p{margin:0 0 24px;color:#486267}small{color:#527075}h2{margin:0;font-size:21px}
-section{background:white;padding:26px;border-radius:18px;border:1px solid #dae3df}
-button{cursor:pointer;background:transparent;color:inherit;border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:600}
-nav{background:#edf2ef;padding:4px;gap:0;font-size:14px}button[aria-pressed=true]{background:#103d41;color:white}
-.grid{display:grid;grid-template-columns:1fr 1.2fr;gap:6%;align-items:center;margin:18px 0}
-table{width:100%;table-layout:fixed;border-spacing:5px;text-align:center;font-variant-numeric:tabular-nums}
-td{height:72px;border-radius:8px;font-weight:bold}th{font-size:14px}svg{width:100%;background:#10363d;border-radius:14px}
-text{fill:white;text-anchor:middle;font:600 16px system-ui}path{fill:none;stroke:#6fe2bf;stroke-linecap:round}
-footer{padding:26px 0}code{display:block;overflow:auto;background:#e5ebe7;padding:14px;margin:12px 0;white-space:nowrap}
-@media(max-width:690px){.grid{grid-template-columns:1fr;gap:18px}.row{align-items:start;flex-direction:column}section{padding:15px}td{height:55px}header{font-size:14px}}
-</style>
-<main>
-<header><strong>↗ ODME</strong><a href="https://github.com/ycanns/ODME">GitHub 저장소 ↗</a></header>
-<h1>도로 교통량으로 통행 수요 추정하기</h1>
-<p>도로에서 센 차량 수를 바탕으로 어느 지역에서 어디로 얼마나 이동했는지 추정합니다. 세 지역을 설정한 합성 예제에서 추정 전후의 통행량을 비교해 보세요.</p>
-<section>
-<div class="row"><h2>출발지별 도착지 분포</h2><nav aria-label="표시할 통행량"><button aria-pressed="false">초기값</button><button aria-pressed="true">추정값</button><button aria-pressed="false">변화량</button></nav></div>
-<div class="grid">
-<div><table aria-label="행은 출발지, 열은 도착지"></table><small>행은 출발지, 열은 도착지입니다. 단위는 통행입니다.</small></div>
-<svg viewBox="0 0 420 280" role="img" aria-label="세 지역 사이의 방향별 통행 수요"></svg>
-</div>
-<div id="note" aria-live="polite"></div>
-<small>Cho 모형 · 합성 자료 · 소수 첫째 자리 반올림. 화살표 두께는 각 화면의 통행량 크기를 나타내며 실제 도로 경로와는 다릅니다.</small>
-</section>
-<footer><h2>내 컴퓨터에서 실행하기</h2>
-<code>python odme.py --workers 4 --gpu</code>
-<p>CUDA 환경에서 최단경로를 계산하고 CPU 여러 코어로 교통량을 배정합니다. CPU만 사용할 때는 <b>--gpu</b>를 빼세요.</p>
-<a href="https://github.com/ycanns/ODME#readme">설치 방법과 모형별 검증 결과 ↗</a></footer>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>ODME</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#2359ea"/><path d="M8 24V11l17 12V10M8 24l17-14" fill="none" stroke="white" stroke-width="1.8"/><g fill="white"><circle cx="8" cy="24" r="3"/><circle cx="8" cy="11" r="3"/><circle cx="25" cy="23" r="3"/><circle cx="25" cy="10" r="3"/></g></svg> ODME</div>
+    <div class="actions">
+      <nav class="tabs" aria-label="Language"><button id="ko" lang="ko">한국어</button><button id="en" lang="en">EN</button></nav>
+      <a href="https://github.com/ycanns/ODME" target="_blank" rel="noopener noreferrer" id="repo">GitHub ↗</a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <div><h1 data-t="title"></h1><div class="sub" data-t="networkInfo"></div></div>
+    <div class="files">
+      <div class="actions">
+        <button class="subtle" id="demo" data-t="demo" hidden></button>
+        <button id="open" class="outline"><svg width="17" height="17" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 6V4h6l2 2h8v10H2zM2 8h16" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="1.6"/></svg><span data-t="open"></span></button>
+        <input type="file" accept=".json,application/json" id="file" hidden>
+      </div>
+      <div class="hint" data-t="privacy"></div>
+    </div>
+  </div>
+  <div id="error" role="alert" hidden></div>
+  <section class="panel config">
+    <div class="settings">
+      <span id="source"></span>
+      <label><span data-t="priorCase"></span>
+        <select id="prior"><option>5%</option><option selected>10%</option><option>20%</option><option>30%</option></select>
+      </label>
+      <label><span data-t="missing"></span>
+        <select id="missing"><option>0%</option><option selected>10%</option><option>20%</option><option>30%</option><option>40%</option><option>50%</option></select>
+      </label>
+      <div class="hint" id="count"></div>
+      <button class="subtle" id="reset"><span aria-hidden="true">↺</span> <span data-t="reset"></span></button>
+    </div>
+    <div class="numbers" aria-live="polite">
+      <div><span data-t="total"></span><strong id="total"></strong><small id="baseline"></small></div>
+      <div><span data-t="rmse"></span><strong id="rmse"></strong><small id="prev"></small></div>
+      <div><span data-t="change"></span><strong id="improvement"></strong><small data-t="vsPrior"></small></div>
+      <div><span data-t="iteration"></span><strong id="iterations"></strong><small id="status"></small><svg id="spark" viewBox="0 0 104 40" aria-hidden="true"></svg></div>
+    </div>
+  </section>
+  <div class="grid">
+    <section class="panel matrix">
+      <div class="sectionHead"><h2 data-t="matrix"></h2><span class="hint" data-t="units"></span></div>
+      <nav class="tabs" id="modes"><button data-mode="prior" data-t="prior"></button><button data-mode="od" data-t="estimate"></button><button data-mode="delta" data-t="delta"></button><button data-mode="truth" data-t="truth"></button></nav>
+      <div class="cells"><table id="heat"></table></div>
+      <div class="key"><span data-t="axes"></span><div id="ramp"></div></div>
+      <div class="pair" id="pair" aria-live="polite"></div>
+    </section>
+    <section class="panel map">
+      <div class="sectionHead"><h2 data-t="map"></h2>
+        <select id="layer"><option value="flow" data-t="flow"></option><option value="obs" data-t="observed"></option><option value="vc" data-t="vc"></option></select>
+      </div>
+      <div class="field">
+        <svg id="network" role="img"></svg>
+        <div class="legend"><span><i class="zone"></i><b data-t="zone"></b></span><span><i class="road"></i><b data-t="road"></b></span><span><i class="dash"></i><b data-t="absent"></b></span></div>
+      </div>
+      <div class="key"><span id="scaleNote"></span><span data-t="selectPair"></span></div>
+    </section>
+  </div>
+  <section class="panel detail">
+    <div class="sectionHead">
+      <div class="actions"><h2 data-t="linkDetail"></h2><select id="segment"></select></div>
+      <button class="subtle" id="export"><span aria-hidden="true">↓</span> <span data-t="export"></span></button>
+    </div>
+    <table id="linkTable"></table>
+    <div class="hint" data-t="missingNote"></div>
+  </section>
+  <details class="panel" id="method">
+    <summary data-t="notes"></summary>
+    <ul id="notes"></ul>
+  </details>
+  <footer><span>ODME &nbsp; / &nbsp; Cho (partial)</span><a id="guide" target="_blank" rel="noopener noreferrer" data-t="guide"></a></footer>
 </main>
-<script>
-const prior=[0,40,60,30,0,50,45,35,0], fit=[0,45.99595748,64.64114529,35.99436871,0,56.81320219,53.67650178,41.51632099,0]
-const nodes=[[60,222],[210,46],[360,222]],names='ABC',buttons=[...document.querySelectorAll('button')]
-function show(mode){
- buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode))
- const data=[prior,fit,fit.map((v,i)=>v-prior[i])][mode],max=Math.max(...data)
- let html='<tr><th>출발 ↓</th><th>A</th><th>B</th><th>C</th></tr>'
- let svg='<defs><marker id="tip" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 12,6 0,12" fill="#6fe2bf"/></marker></defs>'
- nodes.forEach(([x,y],i)=>{
- html+='<tr><th>'+names[i]+'</th>'
- nodes.forEach(([a,b],j)=>{
- const v=data[i*3+j],s=(mode===2?'+':'')+v.toFixed(1),r=v/max
- if(i===j){html+='<td style="background:#eef2ef">–</td>';return}
- html+='<td style="background:rgba(0,107,93,'+r+');color:'+(r>.64?'white':'#06252b')+'">'+s+'</td>'
- const d=Math.hypot(a-x,b-y),u=(a-x)/d,w=(b-y)/d
- svg+='<path d="M'+(x+u*29-w*10)+' '+(y+w*29+u*10)+' L'+(a-u*38-w*10)+' '+(b-w*38+u*10)+'" stroke-width="'+(2+6*r)+'" marker-end="url(#tip)"/><text x="'+((x+a)/2-w*40)+'" y="'+((y+b)/2+u*40+5)+'">'+s+'</text>'
- })
- html+='</tr>'
- svg+='<circle cx="'+x+'" cy="'+y+'" r="22" fill="#23515a" stroke="#a1dacf"/><text x="'+x+'" y="'+(y+6)+'">'+names[i]+'</text>'
- })
- document.querySelector('table').innerHTML=html
- document.querySelector('svg').innerHTML=svg
- document.querySelector('#note').textContent=['초기 통행량은 A에서 C로 가는 방향이 60통행으로 가장 많습니다.','추정 후 A에서 C로 가는 통행량은 64.6통행입니다.','초기값에 비해 C에서 A로 가는 통행량이 8.7통행으로 가장 많이 늘었습니다.'][mode]
-}
-buttons.forEach((b,i)=>b.onclick=()=>show(i))
-show(1)
-</script>
+<script src="solver.js"></script>
+<script src="demo.js"></script>
+<script src="app.js"></script>
+</body>
 </html>
