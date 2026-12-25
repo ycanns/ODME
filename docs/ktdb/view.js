@@ -3,6 +3,7 @@
   "use strict";
   const $ = id => document.getElementById(id);
   const groups = id => [...$(id).querySelectorAll("button")];
+  const mapVersion = new URL($("atlas").src).search;
   let lang = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "ko";
   const t = (ko, en) => lang === "en" ? en : ko;
   const fmt = (n, digits=0) => n.toLocaleString("en-US",{minimumFractionDigits:digits,maximumFractionDigits:digits});
@@ -75,11 +76,29 @@
       }
     });
   }
+  function loadMap(img,target) {
+    const panel=img.parentElement;
+    function status() {
+      if (!img.complete) {
+        panel.dataset.message=t("지도 불러오는 중","Loading map");
+      } else if (!img.naturalWidth) {
+        panel.dataset.message=t("지도를 불러오지 못했습니다","Map unavailable");
+      } else {
+        delete panel.dataset.message;
+      }
+      panel.setAttribute("aria-busy",String(!img.complete));
+    }
+    img.onload=img.onerror=status;
+    if(img.getAttribute("src")!==target)img.src=target;
+    status();
+  }
   function showMap() {
     const img=$("atlas"), flat=view==="2d";
-    const target="maps/s"+historyRows[k].image+"-"+view+".webp";
-    if(img.getAttribute("src")!==target)img.src=target;
-    img.alt=(flat?"2D":"3D")+" · FW "+limit+" · "+roundName(k)+t(" · 구역별 양방향 배정 인통행량 평균"," · Mean two-way assigned person trips by area");
+    const target="maps/s"+historyRows[k].image+"-"+view+".webp"+mapVersion;
+    loadMap(img,target);
+    img.alt=(flat?"2D":"3D")+" · FW "+limit+" · "+roundName(k)+
+      t(" · 도로 구간별 양방향 배정 인통행과 구역별 평균"," · Two-way person trips by road segment and mean per site by area");
+    if($("zoom").open)syncZoom();
     $("angles").hidden=flat;
     pressed("dimension",flat?"2d":"3d");
     pressed("angles",view==="3d"?"center":view);
@@ -137,11 +156,18 @@
     if(!row?.querySelector("button"))return;
     k=row.sectionRowIndex; draw();
   };
-  $("atlas").onclick=$("expand").onclick=()=>{
-    $("large").src=$("atlas").src;$("large").alt=$("atlas").alt;$("zoom").showModal();
-  };
+  function syncZoom() {
+    loadMap($("large"),$("atlas").getAttribute("src"));
+    $("large").alt=$("atlas").alt;
+    $("zoom").setAttribute("aria-label",$("atlas").alt);
+    $("zoom-rounds").setAttribute("aria-label",t("OD 갱신 회차","OD update round"));
+    for(const b of groups("zoom-rounds"))b.hidden=historyRows[Number(b.value)].image===undefined;
+    pressed("zoom-rounds",String(k));
+  }
+  for(const b of groups("zoom-rounds"))b.onclick=()=>{k=Number(b.value);draw();};
+  $("atlas").onclick=$("expand").onclick=()=>{syncZoom();$("zoom").showModal();};
   $("close").onclick=()=>$("zoom").close();
-  $("zoom").onclick=e=>{if(e.target!==$("large"))$("zoom").close();};
+  $("zoom").onclick=e=>{if(e.target===$("zoom"))$("zoom").close();};
   language();setLimit(limit);
   window.addEventListener("resize",chart);
 })();

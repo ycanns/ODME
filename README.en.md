@@ -7,7 +7,7 @@
 **[KTDB national dashboard](https://ycanns.github.io/ODME/ktdb/?lang=en)** · [전국망 한국어 대시보드](https://ycanns.github.io/ODME/ktdb/?lang=ko)
 
 - **National network** — Validation RMSE and traffic assignment convergence by OD update for 247 KTDB zones
-- **Map** — Average two-way assigned person trips per site, grouped across at least five nearby detectors per area. 2D and 3D views
+- **Map** — Thicker, brighter roads for higher two-way assigned person trips. Five fixed flow bands across rounds. 2D hexagons and 3D columns show the mean per site across 5–30 detectors per area
 - **Interpretation** — Person trips compared directly with vehicle counts. Holdout sites used for round selection
 
 - **Goal** — Estimate trips between zones from observed link counts and a prior origin–destination (OD) matrix

@@ -9,8 +9,8 @@
 <title>KTDB 247존 전국망 · ODME</title>
 <meta name="description" content="KTDB 247존 전국망 통행배정 및 OD 추정 결과 · Korea’s 247-zone OD estimation and traffic assignment dashboard">
 <link rel="stylesheet" href="../style.css?v=786f0263e741">
-<link rel="stylesheet" href="view.css?v=c0e2a5c7650b">
-<script src="view.js?v=9ae3bab6453f" defer></script>
+<link rel="stylesheet" href="view.css?v=389a5ca575ae">
+<script src="view.js?v=43a567b05dbf" defer></script>
 </head>
 <body>
 <header>
@@ -63,18 +63,32 @@
   <p class="caution"><span lang="ko">평일 인통행과 관측 차량 수를 환산 없이 비교한 RMSE · 검증 지점 440곳으로 표시 회차 선정</span><span lang="en">RMSE compares unconverted person trips with observed vehicle counts. The 440 holdout sites guide round selection.</span></p>
   <div class="grid">
     <section class="panel map-panel">
-      <div class="sectionHead"><h2><span lang="ko">구역별 양방향 배정량</span><span lang="en">Two-way assignments by area</span></h2>
+      <div class="sectionHead"><h2><span lang="ko">도로망과 구역별 배정량</span><span lang="en">Road flows and area means</span></h2>
         <div class="tabs" id="dimension"><button value="2d" aria-pressed="false">2D</button><button value="3d" aria-pressed="true">3D</button></div>
       </div>
       <div class="mapframe" id="frame">
-        <img id="atlas" src="maps/s5-3d.webp" alt="전국망 평균 양방향 배정량" width="1200" height="1020" fetchpriority="high">
+        <img id="atlas" src="maps/s5-3d.webp?v=b9f3cc0992a0" alt="전국 도로망과 구역별 양방향 배정량" width="1200" height="1020" fetchpriority="high">
         <div id="angles">
           <button id="left">↶</button><button id="center">◎</button><button id="right">↷</button>
         </div>
         <button id="expand"><span lang="ko">확대</span><span lang="en">Enlarge</span> ⤢</button>
       </div>
-      <div class="colors"><b><span lang="ko">인통행/일</span><span lang="en">Trips/day</span></b><i></i>&lt;2k<i></i>2–5k<i></i>5–10k<i></i>10–20k<i></i>≥20k</div>
-      <div class="hint" id="map-caption"><span lang="ko">201개 구역 · 인접 검지기 5~30곳의 지점당 평균 · 1k = 1,000</span><span lang="en">201 areas · Mean per site across 5–30 nearby detectors · 1k = 1,000</span></div>
+      <div class="map-key">
+        <div class="scale roads">
+          <b><span lang="ko">도로 구간</span><span lang="en">Roads</span></b>
+          <span>&lt;2k</span><span>2–10k</span><span>10–30k</span><span>30–60k</span><span>≥60k</span>
+        </div>
+        <div class="scale areas">
+          <b><span lang="ko">구역 평균</span><span lang="en">Area mean</span></b>
+          <span>&lt;2k</span><span>2–5k</span><span>5–10k</span><span>10–20k</span><span>≥20k</span>
+        </div>
+      </div>
+      <div class="hint" id="map-caption">
+        <span lang="ko">양방향 인통행/일 · 1k = 1,000 · 배정량이 많은 도로일수록 굵고 밝은 선</span>
+        <span lang="en">Two-way person trips/day · 1k = 1,000 · Thicker, brighter roads for higher flows</span>
+        <br><span lang="ko">육각형·기둥은 201개 구역의 지점당 평균 · 구역별 검지기 5~30곳</span>
+        <span lang="en">Hexagons and columns show the mean per site in 201 areas · 5–30 detectors per area</span>
+      </div>
     </section>
     <section class="panel trend">
       <div class="sectionHead"><h2><span lang="ko">OD 갱신별 변화</span><span lang="en">Changes by OD update</span></h2><div id="modes-national" class="tabs"><button value="rmse" aria-pressed="true">RMSE</button><button value="gap" aria-pressed="false"><span lang="ko">배정 격차</span><span lang="en">Gap</span></button></div></div>
@@ -113,11 +127,24 @@
       <li><span lang="ko">OD 갱신 최대 3회 · 각 배정은 상대 격차 0.1% 이하 또는 Frank–Wolfe(FW) 반복 상한 도달 시 종료</span><span lang="en">Up to three OD updates. Each assignment stops at a relative gap of 0.1% or less, or at its Frank–Wolfe (FW) limit.</span></li>
       <li><span lang="ko">지점별 관측 합계 한 건과 양방향 배정 인통행의 합계 비교 · 배정 수렴과 검증 오차 감소는 별개 기준</span><span lang="en">One observed count per site compared with the sum of assigned person trips in both directions. The assignment gap and holdout error measure different outcomes.</span></li>
       <li><span lang="ko">동일 검증 지점으로 회차를 선택하므로 독립적인 차량 통행량 예측 성능 평가에 사용 불가</span><span lang="en">Round selection uses the same holdout sites. These scores cannot independently measure vehicle count prediction accuracy.</span></li>
-      <li><span lang="ko">단순화한 도로망 위에 구역별 평균 배정량 표시 · 3D 기둥 높이는 500인통행/일 단위 반올림 · 개별 검지기 위치와 관측값 미제공</span><span lang="en">Area averages over a generalized road network. Column heights rounded to the nearest 500 person trips per day. Individual detector locations and counts remain private.</span></li>
+      <li><span lang="ko">단순화한 도로망에 회차별 양방향 배정량을 동일한 5단계 기준으로 표시 · 도로 밀집 구간은 선 겹침을 줄이도록 굵기 조정</span><span lang="en">Five fixed flow bands for all rounds on a generalized road network · Narrower strokes in dense areas to reduce overlap</span></li>
+      <li><span lang="ko">3D 기둥 높이는 500인통행/일 단위 반올림 · 개별 검지기 위치와 관측값 미제공</span><span lang="en">Column heights rounded to the nearest 500 person trips per day. Individual detector locations and counts remain private.</span></li>
     </ul>
   </details>
   <footer><span>ODME &nbsp; / &nbsp; KTDB 247</span><a id="guide" href="https://github.com/ycanns/ODME#readme"><span lang="ko">연구 개요</span><span lang="en">Project overview</span> ↗</a></footer>
 </main>
-<dialog id="zoom"><button id="close">×</button><img alt="" id="large"></dialog>
+<dialog id="zoom">
+  <button id="close">×</button>
+  <img alt="" id="large">
+  <div class="zoom-controls">
+    <b><span lang="ko">OD 갱신</span><span lang="en">OD round</span></b>
+    <div id="zoom-rounds" role="group">
+      <button value="0"><span lang="ko">초기</span><span lang="en">Prior</span></button>
+      <button value="1"><span lang="ko">1차</span><span lang="en">1</span></button>
+      <button value="2"><span lang="ko">2차</span><span lang="en">2</span></button>
+      <button value="3"><span lang="ko">3차</span><span lang="en">3</span></button>
+    </div>
+  </div>
+</dialog>
 </body>
 </html>

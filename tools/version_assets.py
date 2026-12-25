@@ -21,6 +21,22 @@ def versioned(html, folder=DOCS, assets=ASSETS):
     return html
 
 
+def version_maps(html, folder):
+    # The initial image and all subsequent JS selections use one cache key.
+    digest = hashlib.sha256()
+    for state in range(6):
+        for view in ("2d", "3d", "left", "right"):
+            name = f"s{state}-{view}.webp"
+            digest.update(name.encode("ascii"))
+            digest.update((folder / "maps" / name).read_bytes())
+    version = digest.hexdigest()[:12]
+    pattern = r'"maps/s5-3d\.webp(?:\?v=[a-f0-9]{12})?"'
+    html, count = re.subn(pattern, f'"maps/s5-3d.webp?v={version}"', html)
+    if count != 1:
+        raise ValueError("Expected one initial national map")
+    return html
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Fail if the URLs are stale")
@@ -28,6 +44,8 @@ if __name__ == "__main__":
     for path, assets in [(INDEX, ASSETS), (DOCS / "ktdb/index.html", ("../style.css", "view.css", "view.js"))]:
         original = path.read_text(encoding="utf-8")
         updated = versioned(original, path.parent, assets)
+        if path != INDEX:
+            updated = version_maps(updated, path.parent)
         if updated != original:
             if args.check:
                 raise SystemExit("Stale dashboard URLs. Run python tools/version_assets.py")
