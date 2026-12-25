@@ -1,0 +1,9 @@
+.private/
+.venv/
+__pycache__/
+*.mat
+*.zip
+*.asv
+*.npz
+.env*
+results/
