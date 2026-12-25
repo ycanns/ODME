@@ -1,4 +1,4 @@
-# ODME · 기종점 통행량 추정
+# Origin-Destination Matrix Estimation (ODME) · 기종점 통행량 추정
 
 **한국어** · [English](README.en.md) · [작업 지침](AGENTS.md)
 
