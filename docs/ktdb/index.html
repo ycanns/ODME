@@ -9,8 +9,8 @@
 <title>KTDB 247존 전국망 · ODME</title>
 <meta name="description" content="KTDB 247존 전국망 통행배정 및 OD 추정 결과 · Korea’s 247-zone OD estimation and traffic assignment dashboard">
 <link rel="stylesheet" href="../style.css?v=786f0263e741">
-<link rel="stylesheet" href="view.css?v=080e7cf8cb4b">
-<script src="view.js?v=bf2fca31a9c1" defer></script>
+<link rel="stylesheet" href="view.css?v=f7a1d5e967ef">
+<script src="view.js?v=9a0776cc7963" defer></script>
 </head>
 <body>
 <header>
@@ -60,7 +60,7 @@
       <div><span><span lang="ko">배정 상대 격차</span><span lang="en">Assignment gap</span></span><strong id="gap">0.098410%</strong><small id="steps"></small></div>
     </div>
   </section>
-  <p class="caution"><span lang="ko">평일 인통행과 관측 차량 수를 환산 없이 비교한 RMSE · 검증 지점 440곳으로 표시 회차 선정</span><span lang="en">RMSE compares unconverted person trips with observed vehicle counts. The 440 holdout sites guide round selection.</span></p>
+  <p class="caution"><span lang="ko">평일 인통행과 관측 차량 수를 환산 없이 비교한 RMSE · 검증 지점 440곳의 RMSE가 가장 낮은 회차에 ‘검증 최저’ 표시</span><span lang="en">RMSE compares unconverted person trips with observed vehicle counts. “Best validation” marks the lowest RMSE across 440 holdout sites.</span></p>
   <div class="grid">
     <section class="panel map-panel">
       <div class="sectionHead"><h2><span lang="ko">도로망 배정량</span><span lang="en">Road flows</span></h2>
@@ -75,6 +75,10 @@
           <button id="left">↶</button><button id="center">◎</button><button id="right">↷</button>
         </div>
         <button id="expand"><span lang="ko">확대</span><span lang="en">Enlarge</span> ⤢</button>
+      </div>
+      <div id="playback" hidden>
+        <button type="button" class="play-toggle" aria-controls="atlas"><span></span></button>
+        <div id="map-rounds" class="round-buttons" role="group"></div>
       </div>
       <div class="map-key">
         <div class="scale roads">
@@ -143,8 +147,8 @@
   <img alt="" id="large">
   <div class="zoom-controls">
     <button type="button" class="roads-toggle" aria-pressed="false" aria-controls="large"><span lang="ko">도로만 보기</span><span lang="en">Roads only</span></button>
-    <b><span lang="ko">OD 갱신</span><span lang="en">OD round</span></b>
-    <div id="zoom-rounds" role="group">
+    <button type="button" class="play-toggle" aria-controls="large" hidden><span></span></button>
+    <div id="zoom-rounds" class="round-buttons" role="group">
       <button value="0"><span lang="ko">초기</span><span lang="en">Prior</span></button>
       <button value="1"><span lang="ko">1차</span><span lang="en">1</span></button>
       <button value="2"><span lang="ko">2차</span><span lang="en">2</span></button>

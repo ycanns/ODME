@@ -61,3 +61,5 @@
 - **Roads only / 도로만 보기** — Off by default. Hide area symbols and their legend. Keep road flows, round, angle and metrics unchanged. Synchronize the main and enlarged views
 - Map files — Six states (FW 20 and 100 final, FW 1000 prior and updates 1–3) × four views (2D, default 3D, left and right) × two modes. Use `s{index}-{view}.webp` for the default and `roads-s{index}-{view}.webp` for roads only
 - Before publication — Check 48 generalized 1,200×1,020 WebP maps. Exclude metadata and source data. Include both modes in cache versioning. Verify round, angle, enlarged view and layer restoration in both languages on mobile and desktop
+- Playback check — FW 1000 loops from prior through updates 1–3, with 3 seconds per round. Preserve the current round and playback state across 2D, 3D and Roads only. Check map, table and metric alignment
+- Controls — Pause on round selection. Start paused at the lowest holdout RMSE under reduced motion and allow manual playback. Stop the timer in hidden tabs and on single-map FW 20 and 100 runs

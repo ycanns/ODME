@@ -9,6 +9,8 @@
 - **National network** — Validation RMSE and traffic assignment convergence by OD update for 247 KTDB zones
 - **Map** — Thicker, brighter roads for higher two-way assigned person trips. Five fixed flow bands across rounds. 2D hexagons and 3D columns show the mean per site across 5–30 detectors per area
 - **Roads only** — Hide or restore area symbols in the main or enlarged view while keeping the selected round and 3D angle
+- **Autoplay** — FW 1000 loops from the prior OD through updates 1–3, with 3 seconds per round. Maps and metrics advance together in 2D, 3D and Roads only
+- **Pause and play** — Select a round to pause. Reduced motion starts paused at the lowest holdout RMSE. FW 20 and 100 show only the final map
 - **Interpretation** — Person trips compared directly with vehicle counts. Holdout sites used for round selection
 
 - **Goal** — Estimate trips between zones from observed link counts and a prior origin–destination (OD) matrix
